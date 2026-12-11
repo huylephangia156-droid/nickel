@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICKEL (Ni - 28) - Thép Không Gỉ, Pin Ni-MH / Li-ion, Điểm Curie ~354°C &amp; Xúc Tác</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        ni28: {
+                            emerald: '#34d399',
+                            teal: '#2dd4bf',
+                            sky: '#38bdf8',
+                            indigo: '#818cf8',
+                            amber: '#fbbf24',
+                        }
+                    },
+                    boxShadow: {
+                        'ni28-emerald': '0 0 28px rgba(52, 211, 153, 0.32), 0 0 56px rgba(56, 189, 248, 0.16)',
+                        'ni28-amber': '0 0 28px rgba(251, 191, 36, 0.34), 0 0 56px rgba(129, 140, 248, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học mờ trên nền slate-950 */
+        .scientific-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(52, 211, 153, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Hiệu ứng kính mờ chuẩn khoa học hiện đại */
+        .glass {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="scientific-grid text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền ánh bạc-ngọc lục bảo, xanh lam/indigo & hổ phách -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-emerald-500/13 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-amber-500/11 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-indigo-500/12 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-emerald-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Logo Ni-28 · NICKEL -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-slate-100 via-emerald-300 to-teal-400 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-ni28-emerald group-hover:scale-105 transition-transform">
+                        28 Ni
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            Ni-28 · NICKEL
+                        </span>
+                        <span class="text-[10px] font-mono text-emerald-300 tracking-widest mt-0.5">
+                            ⁵⁸Ni (~68,1%) • [Ar] 3d⁸ 4s² • THÉP KHÔNG GỈ / PIN Ni-MH &amp; LI-ION / CURIE ~354°C
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 5 liên kết cuộn mượt -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-emerald-300 transition-colors">Tổng quan</a>
+                    <a href="#atom-model" class="hover:text-indigo-300 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties-spectrum" class="hover:text-emerald-300 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/25 hover:shadow-ni28-emerald transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-300"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications-quiz" class="hover:text-amber-300 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-mono">
+                        Lab Ni-MH / Curie
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ TUẦN HOÀN TƯƠNG TÁC Ni-28 -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Nội dung giới thiệu & các thông số chuẩn -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-emerald-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-emerald-300">KIM LOẠI CHUYỂN TIẾP SẮT TỪ NHÓM 10, CHU KỲ 4 • Z = 28</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-indigo-300">THÉP KHÔNG GỈ &amp; HỢP KIM CHỊU ĂN MÒN</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-amber-300">PIN Ni-MH / LI-ION &amp; CURIE ~354 °C</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-emerald-300 to-teal-300">
+                            NICKEL (Ni - 28)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Thép Không Gỉ &amp; Hợp Kim Bền Ăn Mòn, Pin Ni-MH / Li-ion &amp; Điểm Curie ~354 °C
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Nickel (số nguyên tử <span class="font-mono text-emerald-300 font-semibold">Z = 28</span>, nguyên tử khối <span class="font-mono text-white font-semibold">~58,693 u</span>, đồng vị phổ biến nhất <span class="font-mono text-indigo-300 font-semibold">⁵⁸Ni ~68,1%</span>) có cấu hình electron <span class="font-mono text-emerald-300 font-semibold">[Ar] 3d⁸ 4s²</span>, khối lượng riêng <span class="font-mono text-white font-semibold">~8,908 g/cm³</span>, nóng chảy <span class="font-mono text-amber-300 font-semibold">~1.455 °C</span> và sôi <span class="font-mono text-amber-300 font-semibold">~2.913 °C</span>. Thuộc <strong class="text-emerald-300">Nhóm 10, Chu kỳ 4</strong> với tính <strong class="text-amber-300">sắt từ và điểm Curie ~354 °C</strong>, Nickel đóng vai trò cốt lõi trong <strong class="text-emerald-300">thép không gỉ austenit &amp; hợp kim chống ăn mòn</strong>, <strong class="text-teal-300">pin sạc Ni-MH / Li-ion</strong> và <strong class="text-indigo-300">xúc tác hóa học</strong>.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 text-slate-950 font-bold text-sm sm:text-base shadow-ni28-emerald hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="flask-conical" class="w-4 h-4"></i> Mở Phòng Thí Nghiệm (Pin Ni-MH &amp; Curie ~354°C)
+                        </a>
+                        <a href="#atom-model" class="px-6 py-3.5 rounded-xl glass border border-indigo-400/40 hover:border-indigo-400 text-indigo-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-indigo-400"></i> Mô Hình Nguyên Tử ⁵⁸Ni
+                        </a>
+                    </div>
+
+                    <!-- Bảng thông số chuẩn của Nickel -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-emerald-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Z • Nguyên tử khối</div>
+                            <div class="text-sm sm:text-base font-mono font-extrabold text-emerald-300 mt-1">Z=28 • ~58,693 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Nhóm 10, Chu kỳ 4</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình e⁻</div>
+                            <div class="text-xs sm:text-sm font-mono font-bold text-white mt-1.5">[Ar] 3d⁸ 4s²</div>
+                            <div class="text-[10px] text-indigo-300 mt-0.5">K:2 L:8 M:16 N:2</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-emerald-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-emerald-300 mt-1.5">~8,908 g/cm³</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Mạng lập phương tâm mặt FCC</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nóng chảy / Sôi</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 mt-1.5">~1.455 / ~2.913 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Bền nhiệt &amp; ăn mòn</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm Curie</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-amber-300 mt-1">~354 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Sắt từ → Thuận từ</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị chính</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-white mt-1">⁵⁸Ni ~68,1%</div>
+                            <div class="text-[10px] text-indigo-300 mt-0.5">28p + 30n</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ nguyên tố Ni-28 tương tác (Nhấp để chuyển đổi giữa Chế độ A & Chế độ B) -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="ni28PeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Chế độ A: Thép không gỉ & Hợp kim chịu ăn mòn / nhiệt và Chế độ B: Pin sạc Ni-MH / Li-ion & Xúc tác hóa học"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass border-2 border-emerald-400/65 shadow-ni28-emerald transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardZ28" class="font-mono text-4xl font-extrabold text-emerald-300 transition-colors">28</span>
+                            <div class="text-right">
+                                <span id="cardModeBadge28" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-mono text-xs border border-emerald-400/40 transition-all">
+                                    Chế độ A: Thép không gỉ &amp; Hợp kim
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 16, 2 • Nhóm 10</div>
+                            </div>
+                        </div>
+
+                        <div class="my-7 text-center">
+                            <div id="cardSymbolNi28" class="font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-emerald-200 to-teal-400 drop-shadow-[0_0_20px_rgba(52,211,153,0.6)] transition-all duration-500">
+                                Ni
+                            </div>
+                            <div class="text-xl font-display font-bold tracking-widest text-white uppercase mt-2">
+                                Nickel
+                            </div>
+                            <div id="cardSub28" class="text-xs font-mono text-emerald-300 mt-1.5">
+                                Ni⁰ &amp; Hợp kim Ni-Cr • Chống ăn mòn &amp; chịu nhiệt
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Nguyên tử khối</span>
+                                <span class="text-white font-bold text-sm">~58,693 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Chế độ hiển thị</span>
+                                <span id="cardMeta28" class="text-indigo-300 font-bold text-sm">Thép không gỉ • ⁵⁸Ni</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-emerald-400"></i> Nhấp thẻ để đổi Chế độ A (Thép &amp; Hợp kim) / Chế độ B (Pin Ni-MH/Li-ion &amp; Xúc tác)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ ⁵⁸Ni TƯƠNG TÁC (HTML5 CANVAS) -->
+        <section id="atom-model" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-emerald-400 to-teal-300 shadow-ni28-emerald"></span>
+                        Mô Hình Nguyên Tử Nickel-58 (⁵⁸Ni) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị phổ biến nhất <span class="text-indigo-300 font-mono">⁵⁸Ni (~68,1%)</span> gồm <span class="text-emerald-400 font-mono">28 proton</span> và <span class="text-slate-200 font-mono">30 neutron</span> dao động nhẹ tại tâm, bao quanh bởi <span class="text-amber-300 font-mono">28 electron</span> trên 4 lớp vỏ (<span class="font-mono text-white">K: 2, L: 8, M: 16, N: 2</span>), làm nổi bật cấu hình hóa trị <span class="font-mono text-amber-300">3d⁸</span> và <span class="font-mono text-emerald-300">4s²</span>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Proton (28)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (30)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-[0_0_8px_#fbbf24]"></span> 3d⁸ &amp; 4s²</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Ni-58 -->
+                <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[400px] sm:min-h-[500px]" id="ni28-atom-wrapper">
+                    <canvas id="ni28AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-emerald-300">⁵⁸Ni (28p + 30n) • ~68,1%</span></div>
+                        <div id="ni28ValenceHud" class="text-amber-300">HÓA TRỊ 3d⁸ 4s², SPIN &amp; PHOTON: ĐANG BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng phân bố từng lớp vỏ tương tác -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-emerald-400"></i> Điều Khiển Nguyên Tử
+                            </h3>
+                            <button type="button" id="ni28PlayPauseBtn"
+                                class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                <i id="ni28PlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                <span id="ni28PlayPauseText">Tạm dừng</span>
+                            </button>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="ni28SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="ni28SpeedValue" class="font-mono text-emerald-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="ni28SpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">4 lớp vỏ K → N</div>
+                            </div>
+                            <button type="button" id="toggleNi28OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-400 transition-colors duration-200">
+                                <span id="toggleNi28OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt hiệu ứng hóa trị, spin & photon -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-amber-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hóa trị, spin &amp; photon</div>
+                                <div class="text-[11px] text-slate-400">Phân lớp 3d⁸ &amp; hóa trị 4s²</div>
+                            </div>
+                            <button type="button" id="toggleNi28ValenceBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-400 transition-colors duration-200">
+                                <span id="toggleNi28ValenceKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển góc nhìn 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Góc nhìn 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng hoặc góc nghiêng 3D</div>
+                            </div>
+                            <button type="button" id="toggleNi283DBtn"
+                                class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold hover:bg-indigo-500/30 transition-all cursor-pointer">
+                                Góc nhìn: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng thống kê phân bố từng lớp vỏ tương tác (K: 2, L: 8, M: 16, N: 2) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Phân bố từng lớp vỏ</span>
+                            <span class="text-amber-300 font-bold">3d⁸ 4s² • Tổng 28 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center font-mono">
+                            <button type="button" data-ni-shell="K"
+                                class="ni-shell-btn p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition-all cursor-pointer">
+                                <div class="text-[10px] text-slate-400">K (n=1)</div>
+                                <div class="text-sm font-bold text-white">2</div>
+                            </button>
+                            <button type="button" data-ni-shell="L"
+                                class="ni-shell-btn p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition-all cursor-pointer">
+                                <div class="text-[10px] text-slate-400">L (n=2)</div>
+                                <div class="text-sm font-bold text-white">8</div>
+                            </button>
+                            <button type="button" data-ni-shell="M"
+                                class="ni-shell-btn p-2 rounded-lg bg-amber-950/60 border border-amber-400/50 hover:border-amber-300 transition-all cursor-pointer">
+                                <div class="text-[10px] text-amber-300">M (3d⁸)</div>
+                                <div class="text-sm font-bold text-amber-200">16</div>
+                            </button>
+                            <button type="button" data-ni-shell="N"
+                                class="ni-shell-btn p-2 rounded-lg bg-emerald-950/60 border border-emerald-400/50 hover:border-emerald-300 transition-all cursor-pointer">
+                                <div class="text-[10px] text-emerald-300">N (4s²)</div>
+                                <div class="text-sm font-bold text-emerald-200">2</div>
+                            </button>
+                        </div>
+                        <div id="ni28ShellDetail" class="text-[11px] text-slate-300 font-sans pt-1 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800/80">
+                            <strong class="text-amber-300 font-mono">Lớp M (n=3 • 16 e⁻):</strong> Gồm <span class="font-mono text-white">3s² 3p⁶ 3d⁸</span>; 8 electron ở phân lớp <span class="font-mono text-amber-300">3d⁸</span> chi phối tính sắt từ, hoạt tính xúc tác và phổ hấp thụ đặc trưng của Nickel (nhấp hoặc di chuột vào K, L, M, N).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ (1751), TÍNH CHẤT & BIỂU ĐỒ QUANG PHỔ (400–750 nm) -->
+        <section id="properties-spectrum" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện năm 1751 bởi Axel Fredrik Cronstedt & "Kupfernickel" -->
+                <div class="lg:col-span-6 rounded-3xl glass border border-slate-800 hover:border-emerald-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Axel Fredrik Cronstedt (1751) &amp; "Kupfernickel"</h2>
+                                <p class="text-xs font-mono text-slate-400">Cô lập kim loại mới • Quặng "Kupfernickel" • Chống ăn mòn</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Năm <strong class="text-white">1751</strong>, nhà khoáng vật học và hóa học Thụy Điển <strong class="text-emerald-300">Axel Fredrik Cronstedt</strong> đã cô lập một kim loại màu trắng bạc mới từ quặng niken asenua (<strong class="font-mono text-indigo-300">NiAs</strong>) mà thợ mỏ xưa gọi là <strong class="text-amber-300">"Kupfernickel"</strong> ("đồng quỷ" — vì trông giống quặng đồng nhưng không chiết được đồng và sinh khí độc khi nung).
+                            </p>
+                            <p>
+                                Phát hiện của Cronstedt mở ra kỷ nguyên nghiên cứu kim loại chuyển tiếp bền hóa học, chống ăn mòn khí quyển/nước tốt và trở thành thành phần cốt lõi trong <strong class="text-emerald-200">thép không gỉ austenit</strong>, hợp kim chống ăn mòn, pin sạc và xúc tác công nghiệp.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-emerald-950/35 border border-emerald-400/25 text-xs text-emerald-200 flex items-center gap-2.5">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+                        <span><strong>Bền ăn mòn &amp; mạng FCC:</strong> Cấu trúc tinh thể lập phương tâm mặt (FCC) dẻo dai cùng lớp oxit thụ động mỏng giúp Nickel và hợp kim Ni-Cr chống ăn mòn hiệu quả.</span>
+                    </div>
+                </div>
+
+                <!-- Tính chất vật lý & hóa học chuẩn -->
+                <div class="lg:col-span-6 rounded-3xl glass border border-slate-800 hover:border-indigo-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Tính Chất Vật Lý &amp; Hóa Học</h2>
+                                <p class="text-xs font-mono text-slate-400">Kim loại chuyển tiếp sắt từ Nhóm 10, Chu kỳ 4 • Curie ~354 °C</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Số nguyên tử &amp; Nguyên tử khối</span>
+                                <span class="font-mono font-bold text-emerald-300">Z = 28 • ~58,693 u • ⁵⁸Ni ~68,1%</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-amber-300">[Ar] 3d⁸ 4s²</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng</span>
+                                <span class="font-mono font-bold text-indigo-300">~8,908 g/cm³ (FCC)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Nóng chảy / Sôi / Curie</span>
+                                <span class="font-mono font-bold text-amber-300">~1.455 °C / ~2.913 °C / ~354 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Trạng thái hóa học tiêu biểu</span>
+                                <span class="font-semibold text-slate-200 text-right">Ni⁰ (kim loại bạc sắt từ), Ni²⁺ (phức/dung dịch xanh lục ngọc), Ni³⁺/Ni⁴⁺ (oxy-hydroxit điện cực pin)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Nhóm 10 • Chu kỳ 4</span>
+                        <span class="text-emerald-300">Phổ khả kiến: 400 – 750 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bộ chuyển đổi so sánh trạng thái (Ni⁰, Ni²⁺, Ni³⁺/Ni⁴⁺) + Biểu đồ quang phổ khả kiến (400–750 nm) -->
+            <div class="rounded-3xl glass border border-emerald-500/30 p-6 sm:p-8 shadow-ni28-emerald space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">So sánh trạng thái hóa học &amp; phổ khả kiến</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Ni⁰ (Kim loại bạc), Ni²⁺ (Phức/Dung dịch xanh lục ngọc) &amp; Ni³⁺/Ni⁴⁺ (Oxy-hydroxit trong điện cực pin)
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnNiState0"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-200 hover:text-white transition-all cursor-pointer">
+                            Ni⁰ (Kim loại bạc)
+                        </button>
+                        <button type="button" id="btnNiState2"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 transition-all cursor-pointer">
+                            Ni²⁺ (Xanh lục ngọc)
+                        </button>
+                        <button type="button" id="btnNiState34"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Ni³⁺/Ni⁴⁺ (Oxy-hydroxit pin)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả trạng thái -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="niStateSwatch" class="w-6 h-6 rounded-full bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.85)] flex-shrink-0 transition-all"></span>
+                            <span id="niStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold">
+                                Ni²⁺ (3d⁸) • Phức / Dung dịch xanh lục ngọc (~400 &amp; ~650–720 nm)
+                            </span>
+                        </div>
+
+                        <h4 id="niStateTitle" class="font-display text-xl font-bold text-white">
+                            Ni²⁺ — Phức / Dung Dịch Xanh Lục Ngọc &amp; Các Dải Chuyển Dịch d–d
+                        </h4>
+
+                        <p id="niStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Ion <strong class="text-emerald-300">Ni²⁺ (3d⁸)</strong> trong môi trường phối trí bát diện như <strong class="font-mono text-teal-300">[Ni(H₂O)₆]²⁺</strong> tạo sắc <strong class="text-emerald-300">xanh lục ngọc</strong> đặc trưng do hấp thụ các vùng bước sóng quanh <strong class="text-indigo-300">~400 nm</strong> và <strong class="text-amber-300">~650–720 nm</strong>, để lọt vùng xanh lục-lam ở khoảng ~500 nm.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc tính quang &amp; hóa học:</div>
+                            <div id="niStateHighlight" class="text-emerald-300 font-bold text-sm">Hấp thụ d–d của Ni²⁺ (~400 nm &amp; ~650–720 nm) • Sắc xanh lục ngọc</div>
+                            <div id="niStateNote" class="text-slate-400 font-sans pt-1">
+                                Sự thay đổi phối tử (nước, amoniac, ethylenediamine) làm dịch chuyển các đỉnh hấp thụ d–d và sắc thái màu.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ phổ khả kiến & quang học vùng 400–750 nm hỗ trợ di chuột hover -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">BIỂU ĐỒ PHỔ KHẢ KIẾN &amp; HẤP THỤ – PHẢN XẠ (400 – 750 nm)</div>
+                                <div id="niSpecHoverReadout" class="text-[11px] font-mono text-emerald-300 mt-0.5">
+                                    Di chuột (hover) qua biểu đồ để xem bước sóng (nm), màu sắc và giải thích quang/hóa học
+                                </div>
+                            </div>
+                            <span id="niSpecModeTag" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-mono text-[11px] self-start sm:self-auto">
+                                Phổ Ni²⁺ (Xanh lục ngọc)
+                            </span>
+                        </div>
+                        <canvas id="niSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="niCurveLegend" class="text-emerald-300 font-bold">● Đường liền: Độ hấp thụ d–d của Ni²⁺ (~400 nm &amp; ~650–720 nm)</span>
+                            <span class="text-indigo-300">● Di chuột (hover) để xem bước sóng &amp; giải thích</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM TƯƠNG TÁC (CHẾ ĐỘ A: PIN Ni-MH / NiOOH | CHẾ ĐỘ B: CHỐNG ĂN MÒN & ĐIỂM CURIE ~354 °C) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-emerald-950/35 glass border border-emerald-500/35 p-6 sm:p-10 shadow-ni28-emerald">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM TƯƠNG TÁC NICKEL
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                            Mô Phỏng Pin Ni-MH / Điện Cực NiOOH &amp; Phóng Nạp | Chống Ăn Mòn &amp; Điểm Curie ~354 °C
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-emerald-300">Chế độ A: Pin Ni-MH / Điện cực NiOOH &amp; Phóng nạp</strong> (điều chỉnh mức sạc SoC và cường độ phóng/nạp) và <strong class="text-amber-300">Chế độ B: Chống ăn mòn &amp; Điểm Curie ~354 °C của Nickel</strong> (điều chỉnh nhiệt độ từ <span class="font-mono text-white">25 °C</span> đến <span class="font-mono text-white">600 °C</span>).
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi 2 chế độ phòng thí nghiệm -->
+                    <div class="inline-flex rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnNiLabA"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 shadow-ni28-emerald transition-all cursor-pointer">
+                            Chế độ A: Pin Ni-MH &amp; NiOOH
+                        </button>
+                        <button type="button" id="btnNiLabB"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ B: Ăn mòn &amp; Curie ~354°C
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển & thông số -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ A: Pin Ni-MH / Điện cực NiOOH & Phóng nạp -->
+                        <div id="niMhPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-emerald-500/30 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="niSocSlider" class="text-sm font-semibold text-white">Mức sạc (SoC) &amp; Tỉ lệ NiOOH/Ni(OH)₂:</label>
+                                    <span id="niSocValue" class="text-2xl font-mono font-extrabold text-emerald-400">70%</span>
+                                </div>
+                                <input type="range" id="niSocSlider" min="5" max="100" step="1" value="70"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-indigo-400 via-emerald-400 to-teal-300 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>5% (Ni(OH)₂)</span>
+                                    <span>50%</span>
+                                    <span>100% (NiOOH đầy)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="niCycleRateSlider" class="text-sm font-semibold text-white">Cường độ phóng / nạp (OH⁻ &amp; H):</label>
+                                    <span id="niCycleRateValue" class="text-2xl font-mono font-extrabold text-teal-300">50%</span>
+                                </div>
+                                <input type="range" id="niCycleRateSlider" min="5" max="100" step="1" value="50"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>5% (Dòng nhẹ)</span>
+                                    <span>50%</span>
+                                    <span>100% (Dòng cao)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Trạng thái điện cực NiOOH:</span>
+                                    <span id="niElectrodeStateText" class="text-emerald-300 font-bold">Thuận nghịch tốt</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Điện áp danh định &amp; nhiệt cell:</span>
+                                    <span id="niCellMetricsText" class="text-teal-300 font-bold">~1,24 V • ~31,5 °C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ B: Chống ăn mòn & Điểm Curie ~354 °C (25 °C -> 600 °C) -->
+                        <div id="niCuriePanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-amber-500/35 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="niTempSlider" class="text-sm font-semibold text-white">Nhiệt độ mẫu Nickel (25 °C – 600 °C):</label>
+                                    <span id="niTempValue" class="text-2xl font-mono font-extrabold text-emerald-300">25 °C</span>
+                                </div>
+                                <input type="range" id="niTempSlider" min="25" max="600" step="5" value="25"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>25 °C (Sắt từ)</span>
+                                    <span>354 °C (Điểm Curie)</span>
+                                    <span>600 °C (Thuận từ)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-2">
+                                <div class="flex justify-between font-mono">
+                                    <span class="text-slate-400">Trạng thái từ tính:</span>
+                                    <span id="niCurieStateText" class="text-emerald-300 font-bold">SẮT TỪ (T &lt; ~354 °C)</span>
+                                </div>
+                                <div class="flex justify-between font-mono">
+                                    <span class="text-slate-400">Lớp bảo vệ chống ăn mòn:</span>
+                                    <span id="niCorrosionText" class="text-teal-300 font-bold">Thụ động bền vững</span>
+                                </div>
+                                <p id="niCurieExplainText" class="text-slate-300 leading-relaxed pt-1">
+                                    Dưới điểm Curie (~354 °C), các momen từ của Nickel sắp xếp trật tự sắt từ; khi vượt ~354 °C, dao động nhiệt phá vỡ trật tự sắt từ sang trạng thái thuận từ trong khi lớp bề mặt vẫn chống ăn mòn tốt.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú khoa học của chế độ hiện tại -->
+                        <div id="ni28LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-emerald-300">Pin Ni-MH &amp; điện cực NiOOH:</strong> Trong pin niken-hiđrua kim loại (Ni-MH), cặp oxi hóa khử thuận nghịch <span class="font-mono text-teal-300">Ni(OH)₂ / NiOOH</span> trên điện cực dương kết hợp hợp kim lưu trữ hiđro ở điện cực âm giúp pin chịu phóng nạp lặp lại tốt.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thí nghiệm -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="ni28-lab-canvas-wrapper">
+                            <canvas id="ni28LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="ni28LabLeftTag" class="text-emerald-300">CHẾ ĐỘ A: PIN Ni-MH &amp; ĐIỆN CỰC NiOOH</span>
+                                <span id="ni28LabRightTag" class="text-teal-300">CHUYỂN DỊCH OH⁻, MỨC SẠC SoC &amp; DÒNG PHÓNG NẠP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 4 NHÓM ỨNG DỤNG & BÀI TRẮC NGHIỆM 3 CÂU HỎI -->
+        <section id="applications-quiz" class="scroll-mt-20 space-y-16">
+            <!-- 4 nhóm ứng dụng thực tiễn -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-emerald-400 to-amber-400 shadow-ni28-emerald"></span>
+                        4 Nhóm Ứng Dụng Tiêu Biểu Của Nickel (Ni)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Thép không gỉ &amp; hợp kim chống ăn mòn/nhiệt, pin sạc Ni-MH &amp; cực dương Li-ion, xúc tác hóa học (hiđro hóa &amp; cải biến), cùng mạ bảo vệ, tiền xu &amp; thiết bị y tế/công nghiệp.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-emerald-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-5">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">1. Thép Không Gỉ &amp; Hợp Kim Chống Ăn Mòn</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Nickel ổn định pha austenit trong thép không gỉ (như 304, 316) và tạo các hợp kim bền ăn mòn, chịu nhiệt (như Inconel, Monel) dùng cho thiết bị hóa chất, hàng hải, thực phẩm và năng lượng.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-teal-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400 mb-5">
+                            <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">2. Pin Sạc Ni-MH &amp; Cực Dương Pin Li-ion</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Là vật liệu điện cực cốt lõi trong pin Ni-MH (với cặp <span class="font-mono text-teal-300">Ni(OH)₂/NiOOH</span>) và là thành phần quan trọng trong cực dương pin lithium-ion hiện đại nhằm nâng cao mật độ năng lượng.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">3. Xúc Tác Hóa Học &amp; Công Nghiệp</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Xúc tác Nickel (như niken Raney và niken mang trên chất hỗ trợ) được dùng rộng rãi trong phản ứng hiđro hóa, tổng hợp hóa chất và cải biến khí; khi thao tác với bột mịn/hợp chất cần tuân thủ an toàn lao động.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="coins" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">4. Mạ Bảo Vệ, Tiền Xu &amp; Y Tế / Công Nghiệp</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Ứng dụng trong lớp mạ trang trí và chống ăn mòn, hợp kim đúc tiền xu, dụng cụ thí nghiệm và thiết bị công nghiệp; lưu ý kiểm soát phơi nhiễm/dị ứng tiếp xúc đối với một số hợp chất hoặc hợp kim giải phóng ion Ni.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm 3 câu hỏi về Nickel -->
+            <div class="rounded-3xl glass border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Trắc nghiệm tương tác</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Bài Trắc Nghiệm 3 Câu Hỏi Về Nguyên Tố Nickel (Ni - 28)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="ni28QuizScore" class="text-emerald-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetNi28QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ni28QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 animate-pulse"></span>
+                <span>Ni-28 · NICKEL (⁵⁸Ni ~68,1%) • THÉP KHÔNG GỈ • PIN Ni-MH / LI-ION • CURIE ~354 °C</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Z = 28 • ~58,693 u • [Ar] 3d⁸ 4s² • ~8,908 g/cm³ • Nóng chảy ~1.455 °C / Sôi ~2.913 °C
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ TUẦN HOÀN TƯƠNG TÁC Ni-28
+            // Chế độ A: Thép không gỉ & Hợp kim chịu ăn mòn / nhiệt
+            // Chế độ B: Pin sạc Ni-MH / Li-ion & Xúc tác hóa học
+            // =========================================================================
+            const ni28PeriodicCard = document.getElementById('ni28PeriodicCard');
+            const cardZ28 = document.getElementById('cardZ28');
+            const cardModeBadge28 = document.getElementById('cardModeBadge28');
+            const cardSymbolNi28 = document.getElementById('cardSymbolNi28');
+            const cardSub28 = document.getElementById('cardSub28');
+            const cardMeta28 = document.getElementById('cardMeta28');
+            let isSteelAlloyCard = true;
+
+            function toggleNi28CardMode() {
+                isSteelAlloyCard = !isSteelAlloyCard;
+                if (isSteelAlloyCard) {
+                    ni28PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass border-2 border-emerald-400/65 shadow-ni28-emerald transition-all duration-500 hover:scale-[1.02]';
+                    cardZ28.className = 'font-mono text-4xl font-extrabold text-emerald-300 transition-colors';
+                    cardModeBadge28.className = 'inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-mono text-xs border border-emerald-400/40 transition-all';
+                    cardModeBadge28.textContent = 'Chế độ A: Thép không gỉ & Hợp kim';
+                    cardSymbolNi28.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-emerald-200 to-teal-400 drop-shadow-[0_0_20px_rgba(52,211,153,0.6)] transition-all duration-500';
+                    cardSub28.className = 'text-xs font-mono text-emerald-300 mt-1.5';
+                    cardSub28.textContent = 'Ni⁰ & Hợp kim Ni-Cr • Chống ăn mòn & chịu nhiệt';
+                    cardMeta28.className = 'text-indigo-300 font-bold text-sm';
+                    cardMeta28.textContent = 'Thép không gỉ • ⁵⁸Ni';
+                } else {
+                    ni28PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass border-2 border-amber-400/65 shadow-ni28-amber transition-all duration-500 hover:scale-[1.02]';
+                    cardZ28.className = 'font-mono text-4xl font-extrabold text-amber-300 transition-colors';
+                    cardModeBadge28.className = 'inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono text-xs border border-amber-400/40 transition-all';
+                    cardModeBadge28.textContent = 'Chế độ B: Pin Ni-MH / Li-ion & Xúc tác';
+                    cardSymbolNi28.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-200 to-teal-300 drop-shadow-[0_0_20px_rgba(251,191,36,0.6)] transition-all duration-500';
+                    cardSub28.className = 'text-xs font-mono text-amber-300 mt-1.5';
+                    cardSub28.textContent = 'NiOOH / Ni²⁺ & Xúc tác • Pin sạc & hóa học';
+                    cardMeta28.className = 'text-amber-300 font-bold text-sm';
+                    cardMeta28.textContent = 'Ni-MH / Li-ion • Curie 354°C';
+                }
+            }
+
+            ni28PeriodicCard.addEventListener('click', toggleNi28CardMode);
+            ni28PeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleNi28CardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ⁵⁸Ni (28p + 30n, 4 LỚP VỎ K:2, L:8, M:16, N:2)
+            // =========================================================================
+            const atomCanvas = document.getElementById('ni28AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('ni28-atom-wrapper');
+
+            const ni28PlayPauseBtn = document.getElementById('ni28PlayPauseBtn');
+            const ni28PlayPauseIcon = document.getElementById('ni28PlayPauseIcon');
+            const ni28PlayPauseText = document.getElementById('ni28PlayPauseText');
+            const ni28SpeedSlider = document.getElementById('ni28SpeedSlider');
+            const ni28SpeedValue = document.getElementById('ni28SpeedValue');
+            const toggleNi28OrbitsBtn = document.getElementById('toggleNi28OrbitsBtn');
+            const toggleNi28OrbitsKnob = document.getElementById('toggleNi28OrbitsKnob');
+            const toggleNi28ValenceBtn = document.getElementById('toggleNi28ValenceBtn');
+            const toggleNi28ValenceKnob = document.getElementById('toggleNi28ValenceKnob');
+            const toggleNi283DBtn = document.getElementById('toggleNi283DBtn');
+            const ni28ValenceHud = document.getElementById('ni28ValenceHud');
+            const ni28ShellDetail = document.getElementById('ni28ShellDetail');
+
+            let ni28AtomPlaying = true;
+            let ni28Speed = 1.0;
+            let showNi28Orbits = true;
+            let showNi28Valence = true;
+            let ni28Is3D = true;
+            let lastNi28AtomTs = 0;
+            let ni28SimTime = 0;
+
+            // Phân bố electron Nickel (Z = 28): K:2, L:8, M:16 (3s2 3p6 3d8), N:2 (4s2) = 28
+            const ni28Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.22, speed: 2.30, tiltY: 0.44, angle: 0.20 },
+                { name: 'L', count: 8,  radiusRatio: 0.42, speed: 1.75, tiltY: 0.44, angle: -0.34 },
+                { name: 'M', count: 16, radiusRatio: 0.65, speed: 1.28, tiltY: 0.44, angle: 0.46 },
+                { name: 'N', count: 2,  radiusRatio: 0.88, speed: 0.88, tiltY: 0.44, angle: -0.18 }
+            ];
+
+            const niShellInfoMap = {
+                K: '<strong class="text-emerald-300 font-mono">Lớp K (n=1 • 2 e⁻):</strong> Phân lớp <span class="font-mono text-white">1s²</span> bão hòa sát hạt nhân ⁵⁸Ni (+28 proton).',
+                L: '<strong class="text-emerald-300 font-mono">Lớp L (n=2 • 8 e⁻):</strong> Phân lớp <span class="font-mono text-white">2s² 2p⁶</span> bão hòa, chắn điện tích hạt nhân cho các lớp vỏ ngoài.',
+                M: '<strong class="text-amber-300 font-mono">Lớp M (n=3 • 16 e⁻):</strong> Gồm <span class="font-mono text-white">3s² 3p⁶ 3d⁸</span>; 8 electron ở phân lớp <span class="font-mono text-amber-300">3d⁸</span> chi phối tính sắt từ, hoạt tính xúc tác và phổ hấp thụ đặc trưng của Nickel (nhấp hoặc di chuột vào K, L, M, N).',
+                N: '<strong class="text-teal-300 font-mono">Lớp N (n=4 • 2 e⁻):</strong> Phân lớp hóa trị ngoài cùng <span class="font-mono text-teal-300">4s²</span> tham gia liên kết kim loại, xúc tác bề mặt và tạo trạng thái Ni²⁺.'
+            };
+
+            document.querySelectorAll('.ni-shell-btn').forEach(btn => {
+                const key = btn.getAttribute('data-ni-shell');
+                const showDetail = () => {
+                    if (niShellInfoMap[key]) {
+                        ni28ShellDetail.innerHTML = niShellInfoMap[key];
+                    }
+                };
+                btn.addEventListener('click', showDetail);
+                btn.addEventListener('mouseenter', showDetail);
+            });
+
+            // Hạt nhân Ni-58: 28 proton + 30 neutron = 58 nucleon
+            const ni28Nucleons = [];
+            const totalNi28Nucleons = 58;
+            for (let i = 0; i < totalNi28Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalNi28Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalNi28Nucleons);
+                ni28Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 28,
+                    phase: i * 0.61
+                });
+            }
+            for (let i = ni28Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 28 + 5) % (i + 1);
+                const tmp = ni28Nucleons[i].isProton;
+                ni28Nucleons[i].isProton = ni28Nucleons[j].isProton;
+                ni28Nucleons[j].isProton = tmp;
+            }
+
+            const ni28Pulses = [];
+
+            function resizeNi28AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeNi28AtomCanvas);
+            resizeNi28AtomCanvas();
+
+            ni28PlayPauseBtn.addEventListener('click', () => {
+                ni28AtomPlaying = !ni28AtomPlaying;
+                ni28PlayPauseIcon.setAttribute('data-lucide', ni28AtomPlaying ? 'pause' : 'play');
+                ni28PlayPauseText.textContent = ni28AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            ni28SpeedSlider.addEventListener('input', (e) => {
+                ni28Speed = parseFloat(e.target.value);
+                ni28SpeedValue.textContent = ni28Speed.toFixed(1) + 'x';
+            });
+
+            toggleNi28OrbitsBtn.addEventListener('click', () => {
+                showNi28Orbits = !showNi28Orbits;
+                toggleNi28OrbitsBtn.setAttribute('aria-pressed', showNi28Orbits);
+                toggleNi28OrbitsBtn.classList.toggle('bg-emerald-400', showNi28Orbits);
+                toggleNi28OrbitsBtn.classList.toggle('bg-slate-700', !showNi28Orbits);
+                toggleNi28OrbitsKnob.classList.toggle('translate-x-5', showNi28Orbits);
+                toggleNi28OrbitsKnob.classList.toggle('translate-x-0', !showNi28Orbits);
+            });
+
+            toggleNi28ValenceBtn.addEventListener('click', () => {
+                showNi28Valence = !showNi28Valence;
+                toggleNi28ValenceBtn.setAttribute('aria-pressed', showNi28Valence);
+                toggleNi28ValenceBtn.classList.toggle('bg-amber-400', showNi28Valence);
+                toggleNi28ValenceBtn.classList.toggle('bg-slate-700', !showNi28Valence);
+                toggleNi28ValenceKnob.classList.toggle('translate-x-5', showNi28Valence);
+                toggleNi28ValenceKnob.classList.toggle('translate-x-0', !showNi28Valence);
+                ni28ValenceHud.textContent = showNi28Valence
+                    ? 'HÓA TRỊ 3d⁸ 4s², SPIN & PHOTON: ĐANG BẬT'
+                    : 'HÓA TRỊ 3d⁸ 4s², SPIN & PHOTON: ĐÃ TẮT';
+                ni28ValenceHud.className = showNi28Valence ? 'text-amber-300' : 'text-slate-500';
+            });
+
+            toggleNi283DBtn.addEventListener('click', () => {
+                ni28Is3D = !ni28Is3D;
+                toggleNi283DBtn.textContent = ni28Is3D ? 'Góc nhìn: 3D' : 'Góc nhìn: 2D';
+            });
+
+            function renderNi28Atom(timestamp) {
+                if (!lastNi28AtomTs) lastNi28AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastNi28AtomTs) / 1000);
+                lastNi28AtomTs = timestamp;
+                if (ni28AtomPlaying) {
+                    ni28SimTime += dt * ni28Speed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                // Hiệu ứng hóa trị, spin & photon cho phân lớp 3d⁸ và lớp ngoài 4s²
+                if (showNi28Valence) {
+                    const pulse = 0.85 + 0.15 * Math.sin(timestamp * 0.0036);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.94);
+                    aura.addColorStop(0, `rgba(52, 211, 153, ${0.18 * pulse})`);
+                    aura.addColorStop(0.55, `rgba(129, 140, 248, ${0.11 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (ni28AtomPlaying && Math.random() < 0.08 * Math.min(2, ni28Speed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        ni28Pulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.65,
+                            y: cy + Math.sin(ang) * maxR * 0.65 * (ni28Is3D ? 0.44 : 1),
+                            vx: Math.cos(ang) * 130,
+                            vy: Math.sin(ang) * 130,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isEmerald: Math.random() > 0.45
+                        });
+                    }
+                }
+
+                for (let i = ni28Pulses.length - 1; i >= 0; i--) {
+                    const p = ni28Pulses[i];
+                    if (ni28AtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.95;
+                        p.phase += dt * 22;
+                    }
+                    if (p.life <= 0) {
+                        ni28Pulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isEmerald
+                        ? `rgba(52, 211, 153, ${p.life})`
+                        : `rgba(251, 191, 36, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isEmerald ? '#34d399' : '#fbbf24';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                ni28Shells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = ni28Is3D ? shell.tiltY : 1.0;
+                    const rot = ni28Is3D ? shell.angle : 0;
+
+                    if (showNi28Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        aCtx.strokeStyle = (sIdx === 2 || sIdx === 3)
+                            ? 'rgba(251, 191, 36, 0.35)'
+                            : 'rgba(148, 163, 184, 0.18)';
+                        aCtx.lineWidth = (sIdx === 2 || sIdx === 3) ? 1.5 : 1;
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + ni28SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = ni28Is3D ? Math.sin(theta) * r : 4;
+
+                        // Làm nổi bật 8 electron phân lớp 3d⁸ trên lớp M (e < 8) và 2 electron 4s² trên lớp N (sIdx === 3)
+                        const is3d8 = sIdx === 2 && e < 8;
+                        const is4s2 = sIdx === 3;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is3d8,
+                            is4s2
+                        });
+                    }
+                });
+
+                // Hạt nhân Ni-58 dao động nhẹ tại tâm
+                const vibAmp = ni28AtomPlaying ? 1.2 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(16, maxR * 0.105)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(52, 211, 153, 0.50)');
+                        nGlow.addColorStop(0.55, 'rgba(129, 140, 248, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = ni28SimTime * 0.5;
+                        const sortedNuc = ni28Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.4, item.radius * 0.23);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#34d399' : '#059669';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = ni28Is3D ? (1 + (item.z / maxR) * 0.22) : 1;
+                        const highlight = showNi28Valence && (item.is3d8 || item.is4s2);
+                        const eRad = Math.max(2.6, (highlight ? 4.4 : 3.2) * scale);
+
+                        if (highlight) {
+                            aCtx.shadowBlur = 13;
+                            aCtx.shadowColor = item.is4s2 ? '#34d399' : '#fbbf24';
+                            aCtx.fillStyle = item.is4s2 ? '#a7f3d0' : '#fde68a';
+                        } else {
+                            aCtx.shadowBlur = 6;
+                            aCtx.shadowColor = '#6ee7b7';
+                            aCtx.fillStyle = '#d1fae5';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderNi28Atom);
+            }
+            requestAnimationFrame(renderNi28Atom);
+
+
+            // =========================================================================
+            // 3. TRẠNG THÁI HÓA HỌC (Ni⁰, Ni²⁺, Ni³⁺/Ni⁴⁺) & BIỂU ĐỒ QUANG PHỔ (400–750 nm)
+            // =========================================================================
+            const btnNiState0 = document.getElementById('btnNiState0');
+            const btnNiState2 = document.getElementById('btnNiState2');
+            const btnNiState34 = document.getElementById('btnNiState34');
+            const niStateSwatch = document.getElementById('niStateSwatch');
+            const niStateBadge = document.getElementById('niStateBadge');
+            const niStateTitle = document.getElementById('niStateTitle');
+            const niStateDesc = document.getElementById('niStateDesc');
+            const niStateHighlight = document.getElementById('niStateHighlight');
+            const niStateNote = document.getElementById('niStateNote');
+            const niSpecHoverReadout = document.getElementById('niSpecHoverReadout');
+            const niSpecModeTag = document.getElementById('niSpecModeTag');
+            const niCurveLegend = document.getElementById('niCurveLegend');
+            const niSpecCanvas = document.getElementById('niSpectrumCanvas');
+            const sCtx = niSpecCanvas.getContext('2d');
+
+            let activeNiState = 'Ni2'; // 'Ni0' | 'Ni2' | 'Ni34'
+            let niHoverWl = 510;
+
+            function syncNiStateButtons() {
+                btnNiState0.className = activeNiState === 'Ni0'
+                    ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-slate-200 text-slate-950 transition-all cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-200 hover:text-white transition-all cursor-pointer';
+
+                btnNiState2.className = activeNiState === 'Ni2'
+                    ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-emerald-300 hover:text-white transition-all cursor-pointer';
+
+                btnNiState34.className = activeNiState === 'Ni34'
+                    ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+            }
+
+            btnNiState0.addEventListener('click', () => {
+                activeNiState = 'Ni0';
+                syncNiStateButtons();
+                niStateSwatch.className = 'w-6 h-6 rounded-full bg-slate-200 shadow-[0_0_16px_rgba(226,232,240,0.85)] flex-shrink-0 transition-all';
+                niStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-500/15 border border-slate-400/40 text-slate-200 font-mono text-xs font-bold';
+                niStateBadge.textContent = 'Ni⁰ • Kim loại trắng bạc [Ar] 3d⁸ 4s² (T_C ≈ 354 °C)';
+                niStateTitle.textContent = 'Ni⁰ — Kim Loại Trắng Bạc, Chống Ăn Mòn & Xúc Tác Bề Mặt';
+                niStateDesc.innerHTML = 'Kim loại nguyên tố <strong class="text-white">Ni⁰</strong> có ánh trắng bạc đặc trưng, cấu hình <strong class="font-mono text-emerald-300">[Ar] 3d⁸ 4s²</strong>, tính <strong class="text-amber-300">sắt từ tới ~354 °C</strong> và bề mặt có khả năng xúc tác hiđro hóa cũng như chống ăn mòn khi tạo hợp kim hoặc lớp thụ động.';
+                niStateHighlight.textContent = 'Phản xạ ánh kim bạc rộng (400–750 nm) • Sắt từ tới ~354 °C';
+                niStateNote.textContent = 'Bề mặt Ni⁰ giàu mật độ electron d thuận lợi cho hấp phụ và hoạt hóa phân tử trong xúc tác.';
+                niSpecModeTag.textContent = 'Phổ Ni⁰ (Kim loại bạc)';
+                niCurveLegend.textContent = '● Đường liền: Độ phản xạ quang học tương đối (Ni⁰)';
+                niCurveLegend.className = 'text-slate-200 font-bold';
+                drawNiSpectrumChart();
+            });
+
+            btnNiState2.addEventListener('click', () => {
+                activeNiState = 'Ni2';
+                syncNiStateButtons();
+                niStateSwatch.className = 'w-6 h-6 rounded-full bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.85)] flex-shrink-0 transition-all';
+                niStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold';
+                niStateBadge.textContent = 'Ni²⁺ (3d⁸) • Phức / Dung dịch xanh lục ngọc (~400 & ~650–720 nm)';
+                niStateTitle.textContent = 'Ni²⁺ — Phức / Dung Dịch Xanh Lục Ngọc & Các Dải Chuyển Dịch d–d';
+                niStateDesc.innerHTML = 'Ion <strong class="text-emerald-300">Ni²⁺ (3d⁸)</strong> trong môi trường phối trí bát diện như <strong class="font-mono text-teal-300">[Ni(H₂O)₆]²⁺</strong> tạo sắc <strong class="text-emerald-300">xanh lục ngọc</strong> đặc trưng do hấp thụ các vùng bước sóng quanh <strong class="text-indigo-300">~400 nm</strong> và <strong class="text-amber-300">~650–720 nm</strong>, để lọt vùng xanh lục-lam ở khoảng ~500 nm.';
+                niStateHighlight.textContent = 'Hấp thụ d–d của Ni²⁺ (~400 nm & ~650–720 nm) • Sắc xanh lục ngọc';
+                niStateNote.textContent = 'Sự thay đổi phối tử (nước, amoniac, ethylenediamine) làm dịch chuyển các đỉnh hấp thụ d–d và sắc thái màu.';
+                niSpecModeTag.textContent = 'Phổ Ni²⁺ (Xanh lục ngọc)';
+                niCurveLegend.textContent = '● Đường liền: Độ hấp thụ d–d của Ni²⁺ (~400 nm & ~650–720 nm)';
+                niCurveLegend.className = 'text-emerald-300 font-bold';
+                drawNiSpectrumChart();
+            });
+
+            btnNiState34.addEventListener('click', () => {
+                activeNiState = 'Ni34';
+                syncNiStateButtons();
+                niStateSwatch.className = 'w-6 h-6 rounded-full bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.8)] flex-shrink-0 transition-all';
+                niStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold';
+                niStateBadge.textContent = 'Ni³⁺/Ni⁴⁺ • Oxy-hydroxit (NiOOH) trong điện cực pin';
+                niStateTitle.textContent = 'Ni³⁺/Ni⁴⁺ — Pha Oxy-Hydroxit (NiOOH) Hoạt Động Trên Điện Cực Pin';
+                niStateDesc.innerHTML = 'Trong quá trình sạc điện cực niken kiềm/pin Ni-MH, <strong class="font-mono text-emerald-300">Ni(OH)₂</strong> oxi hóa chuyển sang pha oxy-hydroxit <strong class="font-mono text-amber-300">NiOOH</strong> (với trạng thái hóa trị hiệu dụng quanh <strong class="text-amber-300">Ni³⁺ / một phần Ni⁴⁺</strong>), đi kèm hấp thụ mạnh hơn ở vùng bước sóng ngắn (~420–540 nm) và màu sẫm đặc trưng của lớp hoạt động.';
+                niStateHighlight.textContent = 'Chuyển dịch d–d & điện tích của pha NiOOH (Ni³⁺/Ni⁴⁺) trên điện cực pin';
+                niStateNote.textContent = 'Phản ứng thuận nghịch Ni(OH)₂ ↔ NiOOH quyết định khả năng tích trữ và giải phóng điện tích của cực dương.';
+                niSpecModeTag.textContent = 'Hấp thụ Ni³⁺/Ni⁴⁺ (NiOOH)';
+                niCurveLegend.textContent = '● Đường liền: Độ hấp thụ quang học pha oxy-hydroxit Ni³⁺/Ni⁴⁺';
+                niCurveLegend.className = 'text-amber-300 font-bold';
+                drawNiSpectrumChart();
+            });
+
+            function getNiColorName(wl) {
+                if (wl < 450) return 'Tím';
+                if (wl < 495) return 'Xanh lam';
+                if (wl < 570) return 'Xanh lục';
+                if (wl < 590) return 'Vàng';
+                if (wl < 625) return 'Cam';
+                return 'Đỏ';
+            }
+
+            function getNiSpectralCurve(wl) {
+                if (activeNiState === 'Ni0') {
+                    return Math.min(1, 0.80 + 0.05 * Math.cos((wl - 520) * 0.012));
+                } else if (activeNiState === 'Ni2') {
+                    // Ni2+ (3d8): hấp thụ ở ~400 nm và ~650–720 nm, vùng ~500 nm hấp thụ thấp -> sắc xanh lục ngọc
+                    const bandUVBlue = 0.78 * Math.exp(-Math.pow((wl - 405) / 26, 2));
+                    const bandRedIR = 0.88 * Math.exp(-Math.pow((wl - 680) / 42, 2));
+                    return Math.min(1, 0.10 + bandUVBlue + bandRedIR);
+                } else {
+                    // Ni3+/Ni4+ (NiOOH): hấp thụ rộng hơn về vùng tím-xanh lục (~460 nm)
+                    return Math.min(1, 0.16 + 0.82 * Math.exp(-Math.pow((wl - 460) / 58, 2)));
+                }
+            }
+
+            function drawNiSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = niSpecCanvas.getBoundingClientRect();
+                const width = rect.width || niSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                niSpecCanvas.width = width * dpr;
+                niSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 36;
+                const padR = 16;
+                const padT = 16;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 400;
+                const maxWl = 750;
+                const spanWl = maxWl - minWl;
+
+                // Dải màu khả kiến dưới trục X
+                const visGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                visGrad.addColorStop(0.00, '#8b5cf6');
+                visGrad.addColorStop(0.22, '#3b82f6');
+                visGrad.addColorStop(0.45, '#10b981');
+                visGrad.addColorStop(0.56, '#eab308');
+                visGrad.addColorStop(0.66, '#f97316');
+                visGrad.addColorStop(1.00, '#ef4444');
+
+                sCtx.fillStyle = visGrad;
+                sCtx.globalAlpha = 0.65;
+                sCtx.fillRect(padL, padT + plotH + 4, plotW, 7);
+                sCtx.globalAlpha = 1;
+
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [400, 450, 500, 550, 600, 650, 700, 750].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    const isNi2Band = activeNiState === 'Ni2' && (wl <= 420 || wl >= 650);
+                    sCtx.fillStyle = isNi2Band ? '#34d399' : '#94a3b8';
+                    sCtx.fillText(`${wl}`, x, padT + plotH + 23);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = isNi2Band ? 'rgba(52, 211, 153, 0.25)' : 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                const strokeCol = activeNiState === 'Ni0'
+                    ? '#e2e8f0'
+                    : (activeNiState === 'Ni2' ? '#34d399' : '#fbbf24');
+                const fillCol = activeNiState === 'Ni0'
+                    ? 'rgba(226, 232, 240, 0.16)'
+                    : (activeNiState === 'Ni2' ? 'rgba(52, 211, 153, 0.22)' : 'rgba(251, 191, 36, 0.20)');
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getNiSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getNiSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                // Điểm tương tác khi di chuột (hover)
+                const hx = padL + ((niHoverWl - minWl) / spanWl) * plotW;
+                const val = getNiSpectralCurve(niHoverWl);
+                const hy = padT + plotH * (1 - val);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const metricLabel = activeNiState === 'Ni0' ? 'Phản xạ' : 'Hấp thụ';
+                let explain = '';
+                if (activeNiState === 'Ni2') {
+                    if (niHoverWl < 435) explain = 'Dải hấp thụ d–d vùng tím (~400 nm) của Ni²⁺ bát diện';
+                    else if (niHoverWl <= 555) explain = 'Vùng truyền qua/phản xạ xanh lục ngọc (~490–550 nm) của Ni²⁺';
+                    else if (niHoverWl >= 645) explain = 'Dải hấp thụ d–d vùng đỏ/cận hồng ngoại (~650–720 nm) của Ni²⁺';
+                    else explain = 'Vùng chuyển tiếp phổ của phức/dung dịch Ni²⁺';
+                } else if (activeNiState === 'Ni34') {
+                    explain = 'Hấp thụ đặc trưng của pha oxy-hydroxit NiOOH (Ni³⁺/Ni⁴⁺) trên điện cực pin';
+                } else {
+                    explain = 'Ánh phản xạ kim loại trắng bạc Ni⁰ trên phổ khả kiến';
+                }
+
+                niSpecHoverReadout.textContent =
+                    `${Math.round(niHoverWl)} nm (${getNiColorName(niHoverWl)}) • ${metricLabel}: ${Math.round(val * 100)}% • ${explain}`;
+            }
+
+            niSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = niSpecCanvas.getBoundingClientRect();
+                const padL = 36;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                niHoverWl = 400 + relX * 350;
+                drawNiSpectrumChart();
+            });
+
+            niSpecCanvas.addEventListener('mouseleave', () => {
+                niHoverWl = 510;
+                drawNiSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawNiSpectrumChart);
+            drawNiSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM (CHẾ ĐỘ A: PIN Ni-MH / NiOOH | CHẾ ĐỘ B: ĂN MÒN & CURIE ~354 °C)
+            // =========================================================================
+            const btnNiLabA = document.getElementById('btnNiLabA');
+            const btnNiLabB = document.getElementById('btnNiLabB');
+            const niMhPanel = document.getElementById('niMhPanel');
+            const niCuriePanel = document.getElementById('niCuriePanel');
+            const ni28LabNoteCard = document.getElementById('ni28LabNoteCard');
+            const ni28LabLeftTag = document.getElementById('ni28LabLeftTag');
+            const ni28LabRightTag = document.getElementById('ni28LabRightTag');
+
+            const niSocSlider = document.getElementById('niSocSlider');
+            const niSocValue = document.getElementById('niSocValue');
+            const niCycleRateSlider = document.getElementById('niCycleRateSlider');
+            const niCycleRateValue = document.getElementById('niCycleRateValue');
+            const niElectrodeStateText = document.getElementById('niElectrodeStateText');
+            const niCellMetricsText = document.getElementById('niCellMetricsText');
+
+            const niTempSlider = document.getElementById('niTempSlider');
+            const niTempValue = document.getElementById('niTempValue');
+            const niCurieStateText = document.getElementById('niCurieStateText');
+            const niCorrosionText = document.getElementById('niCorrosionText');
+            const niCurieExplainText = document.getElementById('niCurieExplainText');
+
+            const ni28LabCanvas = document.getElementById('ni28LabCanvas');
+            const lCtx = ni28LabCanvas.getContext('2d');
+            const ni28LabWrapper = document.getElementById('ni28-lab-canvas-wrapper');
+
+            let currentNi28LabMode = 'nimh'; // 'nimh' | 'curie'
+            let niSocPct = 70;                // 5 .. 100% SoC (tỉ lệ NiOOH)
+            let niCycleRatePct = 50;          // 5 .. 100% cường độ phóng/nạp
+            let niTempC = 25;                 // 25 .. 600 °C
+
+            function computeNiMhMetrics() {
+                const socF = niSocPct / 100;
+                const rateF = niCycleRatePct / 100;
+                const cellVolt = (1.18 + socF * 0.14 - rateF * 0.06).toFixed(2).replace('.', ',');
+                const estTemp = (25 + rateF * 18 + socF * 5).toFixed(1).replace('.', ',');
+                const nioohPct = Math.round(niSocPct);
+                const stateLabel = rateF > 0.8 ? 'Dòng phóng nạp cao' : 'Thuận nghịch tốt';
+                return { cellVolt, estTemp, nioohPct, stateLabel, socF, rateF };
+            }
+
+            function computeNiCurieMetrics() {
+                const tc = 354;
+                if (niTempC < tc) {
+                    const magRatio = Math.max(0.08, 1 - Math.pow((niTempC - 25) / (tc - 25), 1.35));
+                    const magPct = Math.round(magRatio * 98);
+                    return {
+                        isFerromagnetic: true,
+                        magPct,
+                        stateLabel: `SẮT TỪ (T < ~354 °C • ~${magPct}%)`,
+                        corrosionLabel: 'Thụ động bền vững',
+                        explain: 'Dưới điểm Curie (~354 °C), các momen từ của Nickel sắp xếp trật tự sắt từ; khi vượt ~354 °C, dao động nhiệt phá vỡ trật tự sắt từ sang trạng thái thuận từ trong khi lớp bề mặt vẫn chống ăn mòn tốt.'
+                    };
+                } else {
+                    const over = Math.min(1, (niTempC - tc) / 246);
+                    const magPct = Math.max(1, Math.round(4 * (1 - over * 0.65)));
+                    return {
+                        isFerromagnetic: false,
+                        magPct,
+                        stateLabel: `THUẬN TỪ (T ≥ ~354 °C • ~${magPct}%)`,
+                        corrosionLabel: niTempC > 480 ? 'Bền nhiệt (cần kiểm soát oxi hóa)' : 'Thụ động bền vững',
+                        explain: 'Dưới điểm Curie (~354 °C), các momen từ của Nickel sắp xếp trật tự sắt từ; khi vượt ~354 °C, dao động nhiệt phá vỡ trật tự sắt từ sang trạng thái thuận từ trong khi lớp bề mặt vẫn chống ăn mòn tốt.'
+                    };
+                }
+            }
+
+            function updateNi28LabReadouts() {
+                niSocValue.textContent = `${niSocPct}%`;
+                niCycleRateValue.textContent = `${niCycleRatePct}%`;
+
+                const m = computeNiMhMetrics();
+                niElectrodeStateText.textContent = m.stateLabel;
+                niCellMetricsText.textContent = `~${m.cellVolt} V • ~${m.estTemp} °C`;
+
+                niTempValue.textContent = `${niTempC} °C`;
+                const c = computeNiCurieMetrics();
+                niCurieStateText.textContent = c.stateLabel;
+                niCurieStateText.className = c.isFerromagnetic
+                    ? 'text-emerald-300 font-bold'
+                    : 'text-amber-400 font-bold';
+                niCorrosionText.textContent = c.corrosionLabel;
+                niCurieExplainText.textContent = c.explain;
+            }
+
+            btnNiLabA.addEventListener('click', () => {
+                currentNi28LabMode = 'nimh';
+                btnNiLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 shadow-ni28-emerald transition-all cursor-pointer';
+                btnNiLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+                niMhPanel.classList.remove('hidden');
+                niCuriePanel.classList.add('hidden');
+                ni28LabNoteCard.innerHTML = '<strong class="text-emerald-300">Pin Ni-MH &amp; điện cực NiOOH:</strong> Trong pin niken-hiđrua kim loại (Ni-MH), cặp oxi hóa khử thuận nghịch <span class="font-mono text-teal-300">Ni(OH)₂ / NiOOH</span> trên điện cực dương kết hợp hợp kim lưu trữ hiđro ở điện cực âm giúp pin chịu phóng nạp lặp lại tốt.';
+                ni28LabLeftTag.textContent = 'CHẾ ĐỘ A: PIN Ni-MH & ĐIỆN CỰC NiOOH';
+                ni28LabLeftTag.className = 'text-emerald-300';
+                ni28LabRightTag.textContent = 'CHUYỂN DỊCH OH⁻, MỨC SẠC SoC & DÒNG PHÓNG NẠP';
+            });
+
+            btnNiLabB.addEventListener('click', () => {
+                currentNi28LabMode = 'curie';
+                btnNiLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 shadow-ni28-amber transition-all cursor-pointer';
+                btnNiLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-emerald-300 hover:text-white transition-all cursor-pointer';
+                niCuriePanel.classList.remove('hidden');
+                niMhPanel.classList.add('hidden');
+                ni28LabNoteCard.innerHTML = '<strong class="text-amber-300">Chống ăn mòn &amp; Điểm Curie ~354 °C của Nickel:</strong> Nickel chuyển từ sắt từ sang thuận từ quanh <span class="font-mono text-amber-300">~354 °C</span>, đồng thời duy trì khả năng chống ăn mòn tốt trong nhiều môi trường.';
+                ni28LabLeftTag.textContent = 'CHẾ ĐỘ B: CHỐNG ĂN MÒN & ĐIỂM CURIE ~354 °C';
+                ni28LabLeftTag.className = 'text-amber-300';
+                ni28LabRightTag.textContent = 'MÔ MEN TỪ SPIN & LỚP BẢO VỆ BỀ MẶT (25–600 °C)';
+            });
+
+            niSocSlider.addEventListener('input', (e) => {
+                niSocPct = parseInt(e.target.value, 10);
+                updateNi28LabReadouts();
+            });
+            niCycleRateSlider.addEventListener('input', (e) => {
+                niCycleRatePct = parseInt(e.target.value, 10);
+                updateNi28LabReadouts();
+            });
+            niTempSlider.addEventListener('input', (e) => {
+                niTempC = parseInt(e.target.value, 10);
+                updateNi28LabReadouts();
+            });
+
+            function resizeNi28LabCanvas() {
+                const rect = ni28LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                ni28LabCanvas.width = rect.width * dpr;
+                ni28LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeNi28LabCanvas);
+            resizeNi28LabCanvas();
+
+            const ohIons = [];
+            for (let i = 0; i < 9; i++) {
+                ohIons.push({ t: i / 9, lane: i % 3 });
+            }
+
+            function renderNi28Lab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = ni28LabCanvas.width / dpr;
+                const height = ni28LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderNi28Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                if (currentNi28LabMode === 'nimh') {
+                    const m = computeNiMhMetrics();
+                    const padX = 24;
+                    const topY = 24;
+                    const blockH = Math.max(150, height - 74);
+                    const sideW = Math.max(96, (width - padX * 2) * 0.28);
+                    const posX = width - padX - sideW;
+                    const sepX1 = padX + sideW;
+                    const sepX2 = posX;
+
+                    // Điện cực âm hợp kim MH (bên trái)
+                    lCtx.fillStyle = 'rgba(129, 140, 248, 0.14)';
+                    lCtx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
+                    lCtx.lineWidth = 1.5;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, sideW, blockH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Dung dịch kiềm / màng ngăn trung gian
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+                    lCtx.fillRect(sepX1, topY, Math.max(20, sepX2 - sepX1), blockH);
+
+                    // Điện cực dương Ni(OH)₂ / NiOOH (bên phải)
+                    lCtx.fillStyle = 'rgba(52, 211, 153, 0.15)';
+                    lCtx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(posX, topY, sideW, blockH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Mức chuyển hóa sang NiOOH theo SoC
+                    const fillH = Math.max(8, (blockH - 48) * m.socF);
+                    lCtx.fillStyle = 'rgba(45, 212, 191, 0.26)';
+                    lCtx.fillRect(posX + 10, topY + blockH - 10 - fillH, sideW - 20, fillH);
+
+                    // Chuyển dịch ion OH⁻ qua chất điện ly kiềm
+                    const speed = (0.15 + m.rateF * 0.85) * 0.008;
+                    ohIons.forEach(ion => {
+                        ion.t = (ion.t + speed) % 1;
+                        const ix = sepX1 + 6 + ion.t * Math.max(12, sepX2 - sepX1 - 12);
+                        const iy = topY + 48 + ion.lane * ((blockH - 68) / 2) + Math.sin(ion.t * Math.PI * 2) * 4;
+                        lCtx.beginPath();
+                        lCtx.arc(ix, iy, 3.6, 0, Math.PI * 2);
+                        lCtx.fillStyle = '#34d399';
+                        lCtx.fill();
+                    });
+
+                    lCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'center';
+                    lCtx.fillStyle = '#c7d2fe';
+                    lCtx.fillText('CỰC ÂM (MH)', padX + sideW / 2, topY + 20);
+                    lCtx.fillStyle = '#6ee7b7';
+                    lCtx.fillText('CỰC NiOOH', posX + sideW / 2, topY + 20);
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(`~${m.cellVolt} V`, posX + sideW / 2, topY + 35);
+
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#cbd5e1';
+                    lCtx.fillText(
+                        `SoC (NiOOH): ${niSocPct}%  •  DÒNG: ${niCycleRatePct}%  •  ~${m.estTemp}°C  •  ${m.stateLabel.toUpperCase()}`,
+                        padX,
+                        topY + blockH + 22
+                    );
+                } else {
+                    const c = computeNiCurieMetrics();
+                    const padX = 24;
+                    const topY = 22;
+                    const boxW = width - padX * 2;
+                    const boxH = Math.max(150, height - 74);
+
+                    // Viền ngoài biểu thị lớp bề mặt chống ăn mòn của Nickel
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                    lCtx.strokeStyle = c.isFerromagnetic
+                        ? 'rgba(52, 211, 153, 0.55)'
+                        : 'rgba(251, 191, 36, 0.55)';
+                    lCtx.lineWidth = 2;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    const cols = 6;
+                    const rows = 3;
+                    const cellW = boxW / cols;
+                    const cellH = (boxH - 28) / rows;
+
+                    for (let r = 0; r < rows; r++) {
+                        for (let col = 0; col < cols; col++) {
+                            const mx = padX + (col + 0.5) * cellW;
+                            const my = topY + 24 + (r + 0.5) * cellH;
+                            const idx = r * cols + col;
+
+                            let angle = 0;
+                            if (c.isFerromagnetic) {
+                                const jitter = Math.max(0, (niTempC - 260) / 94) * 0.35;
+                                angle = Math.sin(timestamp * 0.004 + idx) * (0.04 + jitter);
+                            } else {
+                                angle = Math.sin(timestamp * 0.008 + idx * 1.7) * Math.PI + Math.cos(idx * 2.3);
+                            }
+
+                            const len = Math.min(cellW, cellH) * 0.28;
+                            const dx = Math.cos(angle) * len;
+                            const dy = Math.sin(angle) * len;
+
+                            lCtx.strokeStyle = c.isFerromagnetic ? '#34d399' : '#fbbf24';
+                            lCtx.lineWidth = 2;
+                            lCtx.beginPath();
+                            lCtx.moveTo(mx - dx, my - dy);
+                            lCtx.lineTo(mx + dx, my + dy);
+                            lCtx.stroke();
+
+                            lCtx.beginPath();
+                            lCtx.arc(mx + dx, my + dy, 3, 0, Math.PI * 2);
+                            lCtx.fillStyle = c.isFerromagnetic ? '#a7f3d0' : '#fde68a';
+                            lCtx.fill();
+                        }
+                    }
+
+                    lCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = c.isFerromagnetic ? '#6ee7b7' : '#fcd34d';
+                    lCtx.fillText(
+                        `${niTempC} °C  •  ${c.stateLabel}  •  ĂN MÒN: ${c.corrosionLabel.toUpperCase()}`,
+                        padX + 12,
+                        topY + 16
+                    );
+                }
+
+                requestAnimationFrame(renderNi28Lab);
+            }
+
+            updateNi28LabReadouts();
+            requestAnimationFrame(renderNi28Lab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ NICKEL (Ni - 28)
+            // =========================================================================
+            const ni28QuizData = [
+                {
+                    question: '1. Ai đã cô lập Nickel vào năm 1751 từ quặng gọi là "Kupfernickel", và tính chất nào giúp Nickel được dùng rộng rãi trong thép không gỉ và hợp kim?',
+                    options: [
+                        'Axel Fredrik Cronstedt (năm 1751); khả năng chống ăn mòn tốt, dẻo dai (mạng FCC) và ổn định pha austenit trong thép không gỉ',
+                        'Antoine Lavoisier (năm 1751); là khí trơ nhẹ nhất trong khí quyển',
+                        'Dmitri Mendeleev (năm 1751); là chất lỏng ở nhiệt độ phòng'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Năm 1751, Axel Fredrik Cronstedt cô lập Nickel từ quặng "Kupfernickel" (NiAs). Nickel có cấu trúc tinh thể FCC, chống ăn mòn tốt và giúp ổn định pha austenit trong nhiều loại thép không gỉ.'
+                },
+                {
+                    question: '2. Nguyên tử Nickel (Z = 28) có cấu hình electron, đồng vị tự nhiên phổ biến nhất và điểm Curie gần đúng nào?',
+                    options: [
+                        '[Ar] 3d⁸ 4s² (K:2, L:8, M:16, N:2), đồng vị phổ biến nhất ⁵⁸Ni (~68,1%) và điểm Curie ~354 °C',
+                        '[Ar] 3d¹⁰ 4s¹, đồng vị phổ biến nhất ⁶³Cu và điểm Curie ~1.085 °C',
+                        '[Ne] 3s² 3p⁶, đồng vị phổ biến nhất ¹⁶O và không có từ tính'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Nickel (Z = 28, nguyên tử khối ~58,693 u, Nhóm 10 Chu kỳ 4) có cấu hình [Ar] 3d⁸ 4s², đồng vị phổ biến nhất ⁵⁸Ni (~68,1%) và chuyển từ sắt từ sang thuận từ quanh điểm Curie ~354 °C.'
+                },
+                {
+                    question: '3. Trong pin sạc và ứng dụng hóa học của Nickel, cặp oxi hóa khử nào đặc trưng cho điện cực dương pin Ni-MH và dung dịch/phức Ni²⁺ thường có màu gì?',
+                    options: [
+                        'Cặp Ni(OH)₂ / NiOOH trên điện cực pin Ni-MH; phức/dung dịch Ni²⁺ bát diện thường có sắc xanh lục ngọc',
+                        'Cặp Pb / PbO₂; dung dịch Ni²⁺ luôn không màu như nước tinh khiết',
+                        'Cặp Zn / CuSO₄; điện cực pin Ni-MH chỉ dùng khí heli'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Pin Ni-MH hoạt động dựa trên cặp thuận nghịch Ni(OH)₂ / NiOOH trên điện cực dương, còn phức/dung dịch Ni²⁺ bát diện thường mang sắc xanh lục ngọc do các dải chuyển dịch d–d.'
+                }
+            ];
+
+            const ni28QuizContainer = document.getElementById('ni28QuizContainer');
+            const ni28QuizScore = document.getElementById('ni28QuizScore');
+            const resetNi28QuizBtn = document.getElementById('resetNi28QuizBtn');
+            let ni28QuizAnswers = [null, null, null];
+
+            function renderNi28Quiz() {
+                ni28QuizContainer.innerHTML = '';
+                let score = 0;
+                ni28QuizAnswers.forEach((ans, idx) => {
+                    if (ans === ni28QuizData[idx].correct) score++;
+                });
+                ni28QuizScore.textContent = `${score} / ${ni28QuizData.length}`;
+
+                ni28QuizData.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = ni28QuizAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-emerald-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            ni28QuizAnswers[qIdx] = oIdx;
+                            renderNi28Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (ni28QuizAnswers[qIdx] !== null) {
+                        const ok = ni28QuizAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm tự động và xem giải thích chi tiết.';
+                    }
+                    card.appendChild(fb);
+
+                    ni28QuizContainer.appendChild(card);
+                });
+            }
+
+            resetNi28QuizBtn.addEventListener('click', () => {
+                ni28QuizAnswers = [null, null, null];
+                renderNi28Quiz();
+            });
+
+            renderNi28Quiz();
+        });
+    </script>
+</body>
+</html>
